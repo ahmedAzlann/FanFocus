@@ -1,0 +1,46 @@
+# FanFocus: Moment Radar (demo)
+
+A zero-dependency interactive demo. Two simulated live matches (a T20 cricket chase and a football cup final) with:
+
+- **Moment Radar**: a live tension meter (0-100) for each match
+- **Smart auto-switch**: alert + 5 second countdown when the background match gets hot
+- **Interruption Shield**: call pauses the stream, then a recap and 1.25x catch-up
+- **Focus Mode**: notifications held during tense moments, delivered when calm
+
+All data is simulated. No internet needed.
+
+## Run it
+
+You need nothing installed. Pick one:
+
+**Option A (simplest):** double-click `index.html`.
+
+**Option B (local server):**
+
+```bash
+cd fanfocus-demo
+python3 -m http.server 8000      # Windows: py -m http.server 8000
+```
+
+Open http://localhost:8000
+
+**Option C (Node):**
+
+```bash
+cd fanfocus-demo
+npx serve .
+```
+
+## Keyboard shortcuts (handy while recording)
+
+| Key | Action |
+| --- | --- |
+| B | Heat up the background match (forces a big moment) |
+| N | Send a notification |
+| C | Incoming call |
+| R | Restart demo |
+
+## Files
+
+- `index.html`, `style.css`, `app.js`: the app
+- `NOTE.md`: the short project note

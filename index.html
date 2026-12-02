@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FanFocus - Moment Radar demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+
+  <!-- ============ PHONE (the app) ============ -->
+  <section class="phone" id="phone" aria-label="FanFocus app demo">
+    <div class="statusbar"><span id="clock">9:41</span><span>5G &#9602;&#9604;&#9606;</span></div>
+
+    <header class="appbar">
+      <div class="brand">Fan<b>Focus</b></div>
+      <div class="chips">
+        <button class="chip" id="focusChip" data-act="toggleFocus"></button>
+        <button class="chip" id="smartChip" data-act="toggleSmart"></button>
+      </div>
+    </header>
+
+    <section class="player" id="player">
+      <svg id="svgFootball" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+        <rect width="320" height="180" fill="#1b6a39"/>
+        <g fill="#1f7a42"><rect x="0" width="40" height="180"/><rect x="80" width="40" height="180"/><rect x="160" width="40" height="180"/><rect x="240" width="40" height="180"/></g>
+        <g fill="none" stroke="#ffffff88" stroke-width="1.5">
+          <rect x="10" y="10" width="300" height="160"/>
+          <line x1="160" y1="10" x2="160" y2="170"/>
+          <circle cx="160" cy="90" r="26"/>
+          <rect x="10" y="52" width="38" height="76"/>
+          <rect x="272" y="52" width="38" height="76"/>
+          <rect x="3" y="78" width="7" height="24"/>
+          <rect x="310" y="78" width="7" height="24"/>
+        </g>
+        <g class="ball" id="fbBall" style="transform:translate(160px,90px)"><circle r="4.5" fill="#fff" stroke="#222" stroke-width="1"/></g>
+      </svg>
+
+      <svg id="svgCricket" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+        <rect width="320" height="180" fill="#0f3d24"/>
+        <ellipse cx="160" cy="90" rx="146" ry="82" fill="#1b6a39" stroke="#ffffffaa" stroke-width="2"/>
+        <ellipse cx="160" cy="90" rx="90" ry="52" fill="none" stroke="#ffffff66" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <rect x="151" y="52" width="18" height="76" fill="#c8b07c"/>
+        <g stroke="#fff" stroke-width="1.5"><line x1="147" y1="58" x2="173" y2="58"/><line x1="147" y1="122" x2="173" y2="122"/></g>
+        <g stroke="#f5e9c9" stroke-width="1.5"><line x1="157" y1="54" x2="157" y2="60"/><line x1="160" y1="54" x2="160" y2="60"/><line x1="163" y1="54" x2="163" y2="60"/><line x1="157" y1="120" x2="157" y2="126"/><line x1="160" y1="120" x2="160" y2="126"/><line x1="163" y1="120" x2="163" y2="126"/></g>
+        <g class="ball" id="crBall" style="transform:translate(160px,90px)"><circle r="4" fill="#d6252e" stroke="#fff" stroke-width="1"/></g>
+      </svg>
+
+      <div class="scorebug" id="scorebug"></div>
+      <div class="livebadge" id="liveBadge"></div>
+      <div class="adchip" id="adChip"></div>
+      <div class="flash" id="flash"></div>
+
+      <div class="veil" id="veil" hidden>
+        <div class="veil-box">
+          <div class="veil-ico">&#128737;</div>
+          <b>Interruption Shield</b>
+          <span>Stream paused. Live keeps recording in the background.</span>
+        </div>
+      </div>
+
+      <div class="alert" id="alert" hidden></div>
+    </section>
+
+    <div class="scroll">
+      <section class="card radar">
+        <div class="radar-top">
+          <div>
+            <div class="eyebrow">MOMENT RADAR</div>
+            <div class="rtitle" id="rTitle"></div>
+          </div>
+          <div class="rmood" id="gMood"></div>
+        </div>
+        <div class="radar-body">
+          <svg class="gauge" viewBox="0 0 200 118">
+            <path d="M20 100 A80 80 0 0 1 180 100" class="g-track"/>
+            <path d="M20 100 A80 80 0 0 1 180 100" class="g-arc" id="gArc"/>
+            <text x="100" y="92" text-anchor="middle" class="g-num" id="gNum">0</text>
+            <text x="100" y="114" text-anchor="middle" class="g-cap">TENSION</text>
+          </svg>
+          <div class="radar-side">
+            <div class="rsub" id="rSub"></div>
+            <svg class="spark" viewBox="0 0 300 46" preserveAspectRatio="none">
+              <line x1="0" y1="11.5" x2="300" y2="11.5" class="spark-thr"/>
+              <polyline id="spark" points="" class="spark-line"/>
+            </svg>
+            <div class="spark-cap">Tension over the last 40 moments &middot; dashed = alert level (75)</div>
+          </div>
+        </div>
+      </section>
+
+      <button class="card mini" id="mini" data-act="switch"></button>
+
+      <section class="card feed">
+        <div class="eyebrow">LIVE MOMENTS</div>
+        <ul id="feed"></ul>
+      </section>
+
+      <section class="stats">
+        <div><b id="stHeld">0</b><span>notifications held</span></div>
+        <div><b id="stSwitch">0</b><span>smart switches</span></div>
+        <div><b id="stRec">0</b><span>missed moments recovered</span></div>
+      </section>
+    </div>
+
+    <!-- overlays -->
+    <div class="banner" id="banner"></div>
+    <div class="digest" id="digest" hidden></div>
+    <div class="toast" id="toast"></div>
+    <div class="overlay call" id="call" hidden></div>
+    <div class="overlay recap" id="recap" hidden></div>
+  </section>
+
+  <!-- ============ DEMO CONTROLS ============ -->
+  <aside class="panel">
+    <h1>FanFocus <span>Moment Radar</span></h1>
+    <p class="lead">Fans don't lose focus because they don't care. They lose it because they can't tell <em>which moment is about to matter</em>. This demo makes distractions safe.</p>
+
+    <div class="btns">
+      <button class="big" data-act="boost">&#128293; Heat up the other match <kbd>B</kbd></button>
+      <button class="big" data-act="notify">&#128276; Send a notification <kbd>N</kbd></button>
+      <button class="big" data-act="call">&#128222; Incoming call <kbd>C</kbd></button>
+      <button class="big ghost" data-act="restart">&#8635; Restart demo <kbd>R</kbd></button>
+    </div>
+
+    <h2>Suggested recording flow</h2>
+    <ol class="steps">
+      <li>Watch the cricket chase. Point out the <b>tension meter</b> moving with every ball.</li>
+      <li>Press <b>B</b>. The football match gets a big moment, its tension jumps, and the <b>auto-switch alert</b> appears.</li>
+      <li>While the match is tense, press <b>N</b>. The notification is <b>held</b> and delivered at a calm moment.</li>
+      <li>Press <b>C</b> and accept or decline. The stream pauses, then you get a <b>recap</b> and <b>1.25x catch-up</b>.</li>
+    </ol>
+
+    <h2>How the Tension Score works</h2>
+    <ul class="how">
+      <li><b>Cricket:</b> win probability closeness, balls left, wickets in hand, required run rate, plus short spikes for wickets and sixes.</li>
+      <li><b>Football:</b> goal difference, minutes played, plus spikes for goals, penalties and red cards. A shootout is always near the maximum.</li>
+      <li><b>Auto-switch:</b> other match &ge; 75 and at least 15 points above the current one, then a 5 second countdown (Stay or Switch).</li>
+      <li><b>Ads:</b> calm window = ad break allowed. Tension &ge; 70 = ad-free zone.</li>
+    </ul>
+    <p class="foot">All matches here are simulated. No real teams or data.</p>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

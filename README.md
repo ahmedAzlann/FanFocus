@@ -1,4 +1,4 @@
-# FanFocus: Moment Radar 
+<img width="1815" height="876" alt="image" src="https://github.com/user-attachments/assets/79332d73-92ab-4bec-82b5-18edaab77bc9" /># FanFocus: Moment Radar 
 
 A zero-dependency interactive demo. Two simulated live matches (a T20 cricket chase and a football cup final) with:
 
@@ -31,7 +31,9 @@ cd fanfocus-demo
 npx serve .
 ```
 
-## Keyboard shortcuts (handy while recording)
+## Live Site - https://fanfocus.onrender.com [wait for few seconds as free tier need waking the server, ;\ ]
+
+## Keyboard shortcuts 
 
 | Key | Action |
 | --- | --- |
@@ -45,6 +47,6 @@ npx serve .
 - `index.html`, `style.css`, `app.js`: the app
 - `NOTE.md`: the short project note
 
-## Images
+## Image
 <img width="1815" height="876" alt="image" src="https://github.com/user-attachments/assets/094e47b6-7728-4fc7-b1e9-982ebfac5336" />
 

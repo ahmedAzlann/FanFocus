@@ -1,4 +1,4 @@
-# FanFocus: Moment Radar (demo)
+# FanFocus: Moment Radar 
 
 A zero-dependency interactive demo. Two simulated live matches (a T20 cricket chase and a football cup final) with:
 
@@ -44,3 +44,7 @@ npx serve .
 
 - `index.html`, `style.css`, `app.js`: the app
 - `NOTE.md`: the short project note
+
+## Images
+<img width="1815" height="876" alt="image" src="https://github.com/user-attachments/assets/094e47b6-7728-4fc7-b1e9-982ebfac5336" />
+
